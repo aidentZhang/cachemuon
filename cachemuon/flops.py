@@ -1,11 +1,7 @@
 """FLOP formulas, used only for logging."""
 
 def costs(shape):
-    """Scalar FLOPs in the CacheMuon paper's convention (not hardware counters).
-
-    The paper counts products with the identity that the package skips. It also
-    does not count savings from the symmetric kernels.
-    """
+    """Scalar FLOPs in the CacheMuon paper's style"""
     n, m = sorted(shape)
     k, s = 5, 1   # iterations, restarts
     norm = 3*n*m + 1

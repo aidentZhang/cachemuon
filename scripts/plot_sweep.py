@@ -11,6 +11,7 @@ from plot_hero import ARMS, GRID, RUNS, INK, INK2, MUTED, SURFACE, blocks, figur
 
 LABEL = {arm: name for arm, (name, _) in ARMS.items()}
 COLOR = {arm: color for arm, (_, color) in ARMS.items()}
+LABEL['cache_sync'], COLOR['cache_sync'] = RUNS['cache_sync']
 ORDER = ('adamw', 'gram', 'cache_async')
 RATE_SHADES = ('#86b6ef', '#3987e5', '#104281')   # low to high learning rate
 START = '#898781'
@@ -92,8 +93,10 @@ def main():
     save(fig, args.out, 'learning_rate_sensitivity', top=.8)
 
     # Accuracy during training
-    fig, ax = figure('Held-out accuracy during GRPO', note + ' ' + tuned + ' average over seeds.', size=(9.2, 5))
-    for c in chosen:
+    curves = chosen + ([sync] if sync else [])
+    tuned_all = 'Each optimizer at its chosen learning rate: ' + ', '.join(f'{LABEL[c["arm"]]} {rate_label(c["rate"])}' for c in curves) + '.'
+    fig, ax = figure('Held-out accuracy during GRPO', note + ' ' + tuned_all + ' Average over seeds.', size=(9.2, 5))
+    for c in curves:
         steps = sorted(int(k) for k in c['runs'][0]['curve'])
         mean_line(ax, steps, [[r['curve'][str(s)] for s in steps] for r in c['runs']], COLOR[c['arm']], LABEL[c['arm']],
              marker='o', markersize=7, markeredgecolor=SURFACE, markeredgewidth=1.5)
