@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.pt
+*.pth
+*.bin
+*.npy
+*.tmp
+*.log
+data/openwebtext/
+
+# Our results: run outputs, logs, checkpoints, figures and handoff zips
+runs/
+figures/
+*.safetensors
+*.zip
+.DS_Store

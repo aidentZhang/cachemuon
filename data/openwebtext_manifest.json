@@ -1,0 +1,21 @@
+{
+  "repo": "alexkstern/owt-gpt2bpe-9B",
+  "revision": "83e92a4ee6b760eba605a1410b2b373fab89883a",
+  "files": {
+    "train.bin": {
+      "bytes": 18031740416,
+      "sha256": "7f2939befd4c531c191bd087e5e30dac19ef814459005aa13073374007544af9"
+    },
+    "val.bin": {
+      "bytes": 40000000,
+      "sha256": "048289b50f718b33ee68653e851d6c86efdd6c23e49d7666dcd1ec04a929903e"
+    }
+  },
+  "seed": 20261031,
+  "batch": 32,
+  "sequence_length": 1024,
+  "validation_tokens": 1000000,
+  "sampling": "independent uniform windows with replacement; default_rng([seed, step])",
+  "fingerprint": "22c35c4404eca2575ffec7f09fa24331ec0c5c0e32d940c648a8bd9fb08dd7be",
+  "sampling_sha256": "cf933d5d62feb8238b7ffdddbfe4c874323faf796b0a32b2ff742c43f069805d"
+}
